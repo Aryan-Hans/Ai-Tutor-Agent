@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CBSE AI Tutor</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="/static/style.css">
+<script defer src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="/static/app.js"></script>
+</head>
+<body>
+
+<div class="sea" aria-hidden="true">
+  <div class="tide tide-a"></div>
+  <div class="tide tide-b"></div>
+  <svg width="0" height="0"><defs>
+    <path id="wave" d="M0 100C240 30 480 30 720 100S1200 170 1440 100S1920 30 2160 100S2640 170 2880 100V300H0Z"/>
+  </defs></svg>
+  <svg class="wave w1" viewBox="0 0 2880 300" preserveAspectRatio="none"><use href="#wave"/></svg>
+  <svg class="wave w2" viewBox="0 0 2880 300" preserveAspectRatio="none"><use href="#wave"/></svg>
+  <svg class="wave w3" viewBox="0 0 2880 300" preserveAspectRatio="none"><use href="#wave"/></svg>
+</div>
+
+<main id="selector-view" class="view">
+  <section class="intro">
+    <h1>Ask your NCERT book anything.</h1>
+    <p>Step-by-step explanations, derivations and exercise help for Classes 9 to 12, running on your own machine.</p>
+  </section>
+  <section class="panel">
+    <h2>Choose your book</h2>
+    <label for="class-select">Class</label>
+    <select id="class-select">
+      <option value="9">Class 9</option>
+      <option value="10" selected>Class 10</option>
+      <option value="11">Class 11</option>
+      <option value="12">Class 12</option>
+    </select>
+    <label for="subject-select">Subject</label>
+    <select id="subject-select"></select>
+    <label for="book-select">Book</label>
+    <select id="book-select"></select>
+    <button id="enter-btn" class="primary-btn">Start studying</button>
+  </section>
+</main>
+
+<div id="realm-portal" class="portal-overlay hidden">
+  <div class="flood"></div>
+  <div class="portal-text">
+    <h2 id="portal-title"></h2>
+    <p id="portal-sub"></p>
+  </div>
+</div>
+
+<main id="chat-view" class="view hidden">
+    <header class="chat-header">
+    <div>
+      <h2 id="active-realm-title"></h2>
+      <p id="active-book-name"></p>
+    </div>
+    <div class="header-actions">
+      <span id="token-counter" class="token-pill" title="Active context usage">0 / 8,192</span>
+      <button id="switch-realm-btn" class="secondary-btn">Change book</button>
+    </div>
+  </header>
+
+  <div id="chat-messages" class="chat-messages" aria-live="polite"></div>
+  <div class="prompts">
+    <button>Explain the key idea of the first chapter</button>
+    <button>Give me 3 practice questions</button>
+    <button>Explain that more simply</button>
+  </div>
+    <form id="chat-form" class="chat-input-bar">
+    <button type="button" id="web-toggle-btn" class="tool-toggle" title="Force Web Search">🌐 Web</button>
+    <input id="user-input" type="text" placeholder="Ask anything..." autocomplete="off">
+    <button type="submit" id="send-btn" class="primary-btn">Send</button>
+  </form>
+
+</main>
+
+<script>
+  document.querySelector(".prompts").addEventListener("click", (e) => {
+    if (e.target.tagName !== "BUTTON") return;
+    document.getElementById("user-input").value = e.target.textContent;
+    document.getElementById("chat-form").requestSubmit();
+  });
+</script>
+<script src="/static/thinking.js"></script>
+</body>
+</html>
